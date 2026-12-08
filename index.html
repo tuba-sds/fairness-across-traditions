@@ -1007,8 +1007,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
     <div class="part-head">
       <div class="kicker">Research 5 of 5 · Class discussion and my research</div>
       <h2>Is data the key to open AI?</h2>
-      <p class="sub">Eight steps, from simple to hard. It starts with what is inside a model and ends with who should build the future of AI.</p>
-      <p class="hint">Hover or tap a dotted word for a short meaning.</p>
+      <p class="sub">Seven steps, from simple to hard. It starts with what is inside a model and ends with who should build the future of AI.</p>
     </div>
 
     <div class="steps">
@@ -1028,7 +1027,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
             </div>
           </div>
           <div class="caption" id="anatCap" aria-live="polite"></div>
-          <div class="verdict-line"><b>One way to see it:</b> the weights are like a finished app, and the data and code are like its source code. With only the app you can use it and even adjust it, but you cannot see how it was made or rebuild it. Step 3 shows who agrees.</div>
+          <div class="verdict-line"><b>One way to see it:</b> the weights are like a finished app, and the data and code are like its source code. With only the app you can use it and even adjust it, but you cannot see how it was made or rebuild it. <a href="#data-b">Appendix B</a> shows the two camps.</div>
         </div>
       </div>
 
@@ -1036,53 +1035,12 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
         <div class="step-n">2</div>
         <div class="step-body">
           <h3>Who counts as "open source AI"?</h3>
-          <p class="sub">The <span class="gl" data-g="osi" tabindex="0">Open Source Initiative</span> (OSI) published its Open Source AI Definition 1.0 in October 2024. It is still the current version.</p>
-          <div class="duo">
-            <div class="card">
-              <div class="kicker">Four freedoms</div>
-              <div class="chips-static"><span>Use it</span><span>Study it</span><span>Change it</span><span>Share it</span></div>
-              <div class="kicker" style="margin-top:6px">To give them, makers must share</div>
-              <ul class="tight" style="font-size:14.5px">
-                <li><b>Data information:</b> enough detail about the training data that a skilled person could build a similar system. That means a full description of all data, and a list of public data with where to get it. Data that cannot be shared, like medical records, only has to be described.</li>
-                <li><b>Code:</b> the full code to process the data, train and run the model.</li>
-                <li><b>Weights:</b> the trained model.</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="kicker">OSI volunteers' review, 2024</div>
-              <p class="note">13 models that called themselves open, checked against draft versions of the definition.</p>
-              <div class="arg pass"><b>Passed</b><span>Pythia, OLMo, Amber, CrystalCoder, T5</span></div>
-              <div class="arg mid"><b>Would pass with licence changes</b><span>BLOOM, StarCoder2, Falcon</span></div>
-              <div class="arg fail"><b>Did not pass</b><span>Llama 2, Grok, Phi-2, Mixtral</span></div>
-              <p class="note">This is not a certificate. OSI reviews licences and legal documents, not models, so there is no official list beyond this test.</p>
-            </div>
-          </div>
-          <div class="verdict-line"><b>So:</b> today's popular <span class="gl" data-g="openw" tabindex="0">open-weight</span> models do not pass, mainly because the data information is missing. A Mozilla survey, cited by OSI in late 2026, found that none of the 60 best-known open-weight models meets the definition. And OSI does not ask for the data itself. The two camps below argue over that gap.</div>
+          <div class="verdict-line"><b>In short:</b> the Open Source Initiative's definition (2024) requires the weights, the full code, and enough information about the training data for a skilled person to build a substantially equivalent model. It does not require the data itself. <a href="#data-a">Appendix A</a> has the details.</div>
         </div>
       </div>
 
       <div class="step" id="data-s3">
         <div class="step-n">3</div>
-        <div class="step-body">
-          <h3>Does data matter most? Two camps</h3>
-          <div class="duo">
-            <div class="card">
-              <div class="camp-h pro"><i>✓</i>Yes, data is the key</div>
-              <div class="arg"><b>No data, no real openness</b><span>Without the data you cannot fully study a model or train it again. In 2024 the Free Software Foundation said, in a statement it is still working on, that a machine learning app is not free unless its training data and the scripts that process it are free too. A June 2026 preprint by Masayuki Hatta (Surugadai University, Japan) goes further. Weights, code or data on their own do not let others rebuild a model. They do not even let others check that the weights came from the stated method.</span><small>FSF (2024) · Hatta (2026)</small></div>
-              <div class="arg"><b>Human data is running out</b><span>In 2024, Epoch AI estimated about 300 trillion <span class="gl" data-g="tokens" tabindex="0">tokens</span> of good public human text, and that models would use it all between 2026 and 2032, with 2028 as the middle guess. AI-made text is not a full substitute: models trained on their own output, in place of real data, lose rare cases over generations.</span><small>Epoch AI (2024) · Shumailov et al., Nature (2024) · Gerstgrasser et al. (2024)</small></div>
-            </div>
-            <div class="card">
-              <div class="camp-h con"><i>✗</i>No, owning the most data is not what decides</div>
-              <div class="arg con"><b>Sharing it may be illegal</b><span>Much training data is copyrighted or holds personal details, so publishing it can break the law. Courts are still deciding whether even training on it is legal, so labs share less to avoid lawsuits. OSI sits in the middle: it asks for a full description of the data, not the data itself. Demanding the data, it says, would shrink open-source AI to a tiny niche.</span><small>OSI FAQ · Baack et al. (2025)</small></div>
-              <div class="arg con"><b>Quality beats quantity</b><span>The real limit is good, carefully chosen data, not raw size. Epoch's forecast moved from 2024 to about 2028 because filtering and reusing data stretched the supply. In 2025 it said the data limit "seems surmountable", and that AI-made data has become more useful since reasoning models.</span><small>Epoch AI (2024, 2025)</small></div>
-            </div>
-          </div>
-          <div class="verdict-line"><b>So:</b> the camps answer two different questions. Openness and law: can outsiders check and rebuild a model? Capability: does more data still make better models? The law is moving fast, so that comes next.</div>
-        </div>
-      </div>
-
-      <div class="step" id="data-s4">
-        <div class="step-n">4</div>
         <div class="step-body">
           <h3>What do laws and courts say right now?</h3>
           <p class="sub">How four regions answer two questions: may you train AI on this data, and must you say what you used?</p>
@@ -1106,8 +1064,8 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
         </div>
       </div>
 
-      <div class="step" id="data-s5">
-        <div class="step-n">5</div>
+      <div class="step" id="data-s4">
+        <div class="step-n">4</div>
         <div class="step-body">
           <h3>Our class: can we share data, and should we?</h3>
           <div class="duo">
@@ -1134,74 +1092,51 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
         </div>
       </div>
 
-      <div class="step" id="data-s6">
-        <div class="step-n">6</div>
+      <div class="step" id="data-s5">
+        <div class="step-n">5</div>
         <div class="step-body">
           <h3>Where should companies compete?</h3>
-          <p class="sub">Our class idea: keep the base mostly open, like open-source software. Let companies compete on what they build on top.</p>
+          <p class="sub">My idea: keep the base mostly open, like open-source software, and let companies compete on what they build on top.</p>
           <div class="tabs" id="stackMode">
             <button class="chip" type="button" data-m="0" aria-pressed="true">Today</button>
-            <button class="chip" type="button" data-m="1" aria-pressed="false">Our class idea</button>
+            <button class="chip" type="button" data-m="1" aria-pressed="false">My idea</button>
           </div>
           <div class="stack" id="stack"></div>
           <div class="caption" id="stackCap" aria-live="polite"></div>
-          <div class="verdict-line"><b>So:</b> in our idea, nobody wins by hiding the ingredients. Companies win by using them better.</div>
+          <div class="verdict-line"><b>So:</b> in my idea, companies compete on what they build with shared data and software, not on hiding them.</div>
+        </div>
+      </div>
+
+      <div class="step" id="data-s6">
+        <div class="step-n">6</div>
+        <div class="step-body">
+          <h3>Why we need many builders</h3>
+          <div class="kicker" style="margin-top:6px">Our class view</div>
+          <ul class="tight">
+            <li>Leaving safety and humanity's goals to 3 or 4 companies puts huge pressure on them.</li>
+            <li>They also miss rare problems seen by people in other languages, places and backgrounds.</li>
+            <li>Open data and software let people build <b>local models</b>. That creates democracy in AI: everyone can use open software and data.</li>
+            <li><b>Local models already exist:</b> Apertus (Switzerland, fully open) and LLM-jp (Japan, mostly open) were trained from scratch. SEA-LION (Southeast Asia) builds on Google's and Alibaba's <span class="gl" data-g="openw" tabindex="0">open-weight</span> models.</li>
+          </ul>
+          <div class="verdict-line"><b>Link to the course:</b> Prof. Maracke argues one country should not hold the keys to open-source security (<a href="#reading">Reading</a>). I think the same logic says a few companies should not hold the keys to AI. It also fits the relational view in <a href="#asia">Research 1</a>: fairness comes from many relationships, not one centre.</div>
         </div>
       </div>
 
       <div class="step" id="data-s7">
         <div class="step-n">7</div>
         <div class="step-body">
-          <h3>Why we need many builders</h3>
-          <div class="facts">
-            <div class="fact"><b>93 vs 2</b><span>notable AI models in 2025 from companies vs universities</span></div>
-            <div class="fact"><b>4 of 102</b><span>notable models in 2025 that were fully open</span></div>
-            <div class="fact"><b>~$170M</b><span>estimated cost to train Meta's Llama 3.1 405B</span></div>
-            <div class="fact"><b>~4 months</b><span>how far open-weight models trail closed ones, on average</span></div>
-          </div>
-          <p class="note">Sources: Stanford AI Index 2026 and 2025; Epoch AI (2026).</p>
-          <div class="kicker" style="margin-top:6px">Our class view</div>
-          <ul class="tight">
-            <li>Leaving safety and humanity's goals to 3 or 4 companies puts huge pressure on them.</li>
-            <li>They also miss rare problems seen by people in other languages, places and backgrounds.</li>
-            <li>Open data and software let people build <b>local models</b>. That creates democracy in AI: everyone gets open software and data.</li>
-          </ul>
-          <div class="kicker" style="margin-top:6px">Local models that already exist</div>
-          <div class="others">
-            <div><span class="pill2">Switzerland · 2025</span><b>Apertus</b><span>Public institutions. Weights and code open; the data can be rebuilt with public scripts. Trained on over 1,000 languages, including Swiss German and Romansh.</span></div>
-            <div><span class="pill2">Japan · since 2023</span><b>LLM-jp</b><span>Led by Japan's National Institute of Informatics. Trained from scratch; its training data is public except parts held back for licences.</span></div>
-            <div><span class="pill2">Singapore · since 2023</span><b>SEA-LION</b><span>Built for Southeast Asian languages by AI Singapore. Newer versions are built on big firms' <span class="gl" data-g="base" tabindex="0">base models</span>, like Google's Gemma and Alibaba's Qwen.</span></div>
-          </div>
-          <p class="note"><b>A limit:</b> many local models start from a big company's base model, as SEA-LION does. Fully open ones built from scratch, like Apertus and LLM-jp, are still rare. The best open-weight models today come from Chinese AI firms.</p>
-          <div class="verdict-line"><b>Link to the course:</b> Prof. Maracke argues one country should not hold the keys to open-source security (<a href="#reading">Reading</a>). I think the same logic says a few companies should not hold the keys to AI. And if the best open weights come mostly from one country, local models matter even more. It also fits the relational view in <a href="#asia">Research 1</a>: fairness comes from many relationships, not one centre.</div>
-        </div>
-      </div>
-
-      <div class="step" id="data-s8">
-        <div class="step-n">8</div>
-        <div class="step-body">
           <h3>Who should build superintelligence?</h3>
           <div class="myview">
             <div class="kicker">My view</div>
             <p class="quote">A handful of tech companies must not build <span class="gl" data-g="asi" tabindex="0">superintelligence</span> alone.</p>
             <ul>
-              <li><b>Money is not intelligence.</b> Centuries of history show that making money is not the same as being intelligent.</li>
-              <li><b>A few firms would build a dangerous mind.</b> It would chase only economic and technological growth, and it would be prone to destroy our environment and our earth.</li>
-              <li><b>Many builders make a better mind.</b> Our universe is far more intelligent than 3 or 4 tech bros in Silicon Valley.</li>
-              <li><b>And a much faster one.</b> With democracy in AI (open data, open software and local models), we will reach superintelligence much faster, and it will be more mindful.</li>
+              <li><b>Money is not intelligence.</b> Centuries of history show that the capacity to accumulate wealth is not a measure of intelligence.</li>
+              <li><b>Concentration would produce a dangerous intelligence.</b> A system built by a few firms would pursue economic and technological growth alone, an aim that would leave it prone to destroying the natural environment of our planet.</li>
+              <li><b>Plurality would produce a better intelligence.</b> Intelligence is spread across many people, languages and cultures. A system shaped by many contributors can draw on far more of it than one shaped by three or four technology leaders in Silicon Valley.</li>
+              <li><b>Openness would also bring it sooner.</b> Democratising AI through open data, open software and local models would lead to superintelligence considerably sooner, and to a more mindful one.</li>
             </ul>
             <p><b>I think this has to be said every time superintelligence comes up.</b></p>
           </div>
-          <details class="crit-d">
-            <summary><h3>The strongest pushback</h3><span class="note">Show 4 objections</span></summary>
-            <div class="crit4" style="margin-top:10px">
-              <div><b>Released weights cannot be taken back</b><span>Open-weight models "cannot be recalled once released, their safeguards are easier to remove" (International AI Safety Report 2026, chaired by Yoshua Bengio, with experts from 30+ countries). The report also sees real benefits for smaller players. This hits open weights more than open data, but local models built on open data would mostly be open-weight too.</span></div>
-              <div><b>Open data can spread harm</b><span>Stanford's LAION report says holding that dataset meant holding thousands of illegal images, and such data should stay in research settings. So open may have to mean open to checked researchers, not to everyone.</span></div>
-              <div><b>Data is not the only gate</b><span>Training is costly even with open data: about $170 million for Llama 3.1 405B. Even Hatta, who argues for reproducible AI, says rebuilding a <span class="gl" data-g="frontier" tabindex="0">frontier model</span> is out of reach for most at 2026 prices. And if cleaned data must be shared, firms have less reason to pay for cleaning it.</span></div>
-              <div><b>Faster is not safer</b><span>An October 2025 Future of Life Institute statement, signed by Nobel and Turing Award winners, calls for a ban on building superintelligence until there is broad scientific agreement that it will be safe and controllable, and strong public support. It wants a wider say, as I do, but it wants to wait, not speed up.</span></div>
-            </div>
-          </details>
-          <div class="verdict-line"><b>My answer:</b> whatever restriction we set, bad actors will somehow get access. Open, checkable data at least lets everyone else find and fix the harm. And my view stands: superintelligence must not be built by a handful of tech companies alone.</div>
         </div>
       </div>
     </div>
@@ -1215,6 +1150,60 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
         <li><b>Self-test:</b> companies guard their own work closely. By the same standard, they should be open about whose work they used.</li>
         <li><b>Restoration:</b> Anthropic's $1.5B settlement paid authors whose pirated books were used. Repair like this needs people to know what was used.</li>
       </ul>
+    </div>
+
+    <div class="part-head" style="margin-top:40px">
+      <div class="kicker">Appendix</div>
+      <h2 style="font-size:26px">Background for steps 1 and 2</h2>
+    </div>
+    <div class="steps">
+      <div class="step" id="data-a">
+        <div class="step-n">A</div>
+        <div class="step-body">
+          <h3>Who counts as "open source AI"?</h3>
+          <p class="sub">The <span class="gl" data-g="osi" tabindex="0">Open Source Initiative</span> (OSI) published its Open Source AI Definition 1.0 in October 2024. It is still the current version.</p>
+          <div class="duo">
+            <div class="card">
+              <div class="kicker">Four freedoms</div>
+              <div class="chips-static"><span>Use it</span><span>Study it</span><span>Change it</span><span>Share it</span></div>
+              <div class="kicker" style="margin-top:6px">To give them, makers must share</div>
+              <ul class="tight" style="font-size:14.5px">
+                <li><b>Data information:</b> enough detail about the training data that a skilled person could build a similar system. That means a full description of all data, and a list of public data with where to get it. Data that cannot be shared, like medical records, only has to be described.</li>
+                <li><b>Code:</b> the full code to process the data, train and run the model.</li>
+                <li><b>Weights:</b> the trained model.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="kicker">OSI volunteers' review, 2024</div>
+              <p class="note">13 models that called themselves open, checked against draft versions of the definition.</p>
+              <div class="arg pass"><b>Passed</b><span>Pythia, OLMo, Amber, CrystalCoder, T5</span></div>
+              <div class="arg mid"><b>Would pass with licence changes</b><span>BLOOM, StarCoder2, Falcon</span></div>
+              <div class="arg fail"><b>Did not pass</b><span>Llama 2, Grok, Phi-2, Mixtral</span></div>
+              <p class="note">This is not a certificate. OSI reviews licences and legal documents, not models, so there is no official list beyond this test.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" id="data-b">
+        <div class="step-n">B</div>
+        <div class="step-body">
+          <h3>Does data matter most? Two camps</h3>
+          <div class="duo">
+            <div class="card">
+              <div class="camp-h pro"><i>✓</i>Yes, data is the key</div>
+              <div class="arg"><b>No data, no real openness</b><span>Without the data you cannot fully study a model or train it again. In 2024 the Free Software Foundation said, in a statement it is still working on, that a machine learning app is not free unless its training data and the scripts that process it are free too. A June 2026 preprint by Masayuki Hatta (Surugadai University, Japan) goes further. Weights, code or data on their own do not let others rebuild a model. They do not even let others check that the weights came from the stated method.</span><small>FSF (2024) · Hatta (2026)</small></div>
+              <div class="arg"><b>Human data is running out</b><span>In 2024, Epoch AI estimated about 300 trillion <span class="gl" data-g="tokens" tabindex="0">tokens</span> of good public human text, and that models would use it all between 2026 and 2032, with 2028 as the middle guess. AI-made text is not a full substitute: models trained on their own output, in place of real data, lose rare cases over generations.</span><small>Epoch AI (2024) · Shumailov et al., Nature (2024) · Gerstgrasser et al. (2024)</small></div>
+            </div>
+            <div class="card">
+              <div class="camp-h con"><i>✗</i>No, owning the most data is not what decides</div>
+              <div class="arg con"><b>Sharing it may be illegal</b><span>Much training data is copyrighted or holds personal details, so publishing it can break the law. Courts are still deciding whether even training on it is legal, so labs share less to avoid lawsuits. OSI sits in the middle: it asks for a full description of the data, not the data itself. Demanding the data, it says, would shrink open-source AI to a tiny niche.</span><small>OSI FAQ · Baack et al. (2025)</small></div>
+              <div class="arg con"><b>Quality beats quantity</b><span>The real limit is good, carefully chosen data, not raw size. Epoch's forecast moved from 2024 to about 2028 because filtering and reusing data stretched the supply. In 2025 it said the data limit "seems surmountable", and that AI-made data has become more useful since reasoning models.</span><small>Epoch AI (2024, 2025)</small></div>
+            </div>
+          </div>
+          <div class="verdict-line"><b>So:</b> the camps answer two different questions. Openness and law: can outsiders check and rebuild a model? Capability: does more data still make better models?</div>
+        </div>
+      </div>
     </div>
 
     <details class="src" style="margin-top:28px">
@@ -2199,7 +2188,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
   var VIEWS = ["home", "course", "reading", "game", "asia", "gov", "vs", "roots", "data", "aipolicy", "sources"];
   var ORDER = ["home", "course", "reading", "game", "asia", "gov", "vs", "roots", "data"];
   var TITLE = { home: "Start here", course: "Class 1 · The course", reading: "Reading · Who holds the keys", game: "Fairness Compass", asia: "1 · Fairness in Asian thought", gov: "2 · AI safety, East & West", vs: "3 · Same meaning?", roots: "4 · Why individual vs relational?", data: "5 · Is data the key to open AI?" };
-  var SUB = { "course-lenses": "course", "course-why": "course", "course-system": "course", "asia-s1": "asia", "asia-s2": "asia", "asia-s3": "asia", "gov-map": "gov", "gov-check": "gov", "keys": "reading", "roots-s1": "roots", "roots-s2": "roots", "roots-s3": "roots", "roots-s4": "roots", "data-s1": "data", "data-s2": "data", "data-s3": "data", "data-s4": "data", "data-s5": "data", "data-s6": "data", "data-s7": "data", "data-s8": "data" };
+  var SUB = { "course-lenses": "course", "course-why": "course", "course-system": "course", "asia-s1": "asia", "asia-s2": "asia", "asia-s3": "asia", "gov-map": "gov", "gov-check": "gov", "keys": "reading", "roots-s1": "roots", "roots-s2": "roots", "roots-s3": "roots", "roots-s4": "roots", "data-s1": "data", "data-s2": "data", "data-s3": "data", "data-s4": "data", "data-s5": "data", "data-s6": "data", "data-s7": "data", "data-a": "data", "data-b": "data" };
   ORDER.forEach(function (v, i) {
     var pg = document.createElement("nav"); pg.className = "pager"; pg.setAttribute("aria-label", "Previous and next");
     function link(to, cls, label) { var a = document.createElement("a"); a.href = "#" + to; a.className = cls; var sm = document.createElement("small"); sm.textContent = label; var b = document.createElement("b"); b.textContent = TITLE[to]; a.append(sm, b); pg.appendChild(a); }
@@ -2244,8 +2233,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
       asi: ["Superintelligence", "AI far smarter than humans at almost everything. It does not exist today."],
       gpai: ["General-purpose model", "A model that can do many different tasks, like the ones behind chatbots."],
       fairuse: ["Fair use", "A US copyright rule that allows some uses of a work without permission."],
-      base: ["Base model", "A large model trained on general data, which others then tune for their own needs."],
-      frontier: ["Frontier model", "One of the most capable AI models at a given time."]
+      base: ["Base model", "A large model trained on general data, which others then tune for their own needs."]
     };
     function bindGloss(root) {
       root.querySelectorAll(".gl[data-g]").forEach(function (n) {
@@ -2294,8 +2282,8 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
       { n: "Compute", d: "Chips and data centres", g: "compute", s: ["comp", "comp"], t: ["A few owners; costly to rent", "Big firms compete to rent it out, also to open developers"] }
     ];
     var CAP = [
-      "Today's \"open\" models mostly do the opposite of our idea: they share the result (weights) and keep the ingredients (data) hidden. In 2025, only 4 of 102 notable models were fully open (AI Index 2026).",
-      "Data and base software stay mostly open, like open-source software. Companies compete on how they train and tune their models (their weights), on apps and RAG, and on renting out compute. If a company keeps its weights closed, OSI would not call that model open source AI. But anyone could still check what it learned from."
+      "Today's \"open\" models mostly share the result (weights) and hide the ingredients (data).",
+      ""
     ];
     function setStack(m) {
       $("stackMode").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.m === m ? "true" : "false"); });
@@ -2306,7 +2294,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
         left.append(b, mk("small", null, l.d)); row.append(left, mk("span", "tag", l.t[m])); st.appendChild(row);
       });
       bindGloss(st);
-      $("stackCap").textContent = CAP[m];
+      $("stackCap").textContent = CAP[m]; $("stackCap").style.display = CAP[m] ? "" : "none";
     }
     $("stackMode").querySelectorAll("button").forEach(function (b) { b.onclick = function () { setStack(+b.dataset.m); }; });
     setStack(0);
@@ -2357,15 +2345,10 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
         ["https://purl.stanford.edu/kh752sm9123", "Stanford Internet Observatory (2023): CSAM in generative ML training data"],
         ["https://laion.ai/blog/relaion-5b/", "LAION (2024): Re-LAION-5B"]
       ]],
-      ["Many builders and pushback", [
-        ["https://hai.stanford.edu/ai-index/2026-ai-index-report", "Stanford HAI: AI Index 2026"],
-        ["https://hai.stanford.edu/ai-index/2025-ai-index-report", "Stanford HAI: AI Index 2025 (training costs)"],
-        ["https://epoch.ai/data-insights/open-closed-eci-gap", "Epoch AI (2026): gap between open and closed models"],
+      ["Local models and fairness", [
         ["https://ai.epfl.ch/apertus-a-fully-open-transparent-multilingual-language-model", "EPFL: Apertus"],
         ["https://llmc.nii.ac.jp/en/llm-jp/", "NII: LLM-jp"],
         ["https://sea-lion.ai/", "AI Singapore: SEA-LION"],
-        ["https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026", "International AI Safety Report 2026"],
-        ["https://futureoflife.org/press-release/prominent-scientists-faith-leaders-policymakers-and-artists-call-for-a-prohibition-on-superintelligence/", "Future of Life Institute: Statement on Superintelligence (Oct 2025)"],
         ["https://arxiv.org/abs/2504.12427", "Kandpal & Raffel (2025): the cost of paying for training data"]
       ]]
     ];
