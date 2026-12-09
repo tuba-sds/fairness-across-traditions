@@ -509,6 +509,15 @@ details.crit-d[open] > summary .note { display: none; }
   .lay .tag { justify-self: start; text-align: left; max-width: none; }
 }
 
+details.appx { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
+details.appx > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 4px; align-items: baseline; }
+details.appx > summary::-webkit-details-marker { display: none; }
+details.appx > summary::before { content: "▸"; color: var(--muted); grid-row: 1 / span 3; font-size: 20px; }
+details.appx[open] > summary::before { content: "▾"; }
+details.appx > summary h2 { font-size: 26px; }
+details.appx[open] > summary .note { display: none; }
+details.appx > .steps { margin-top: 22px; }
+
 /* AI policy */
 .aip { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
 @media (max-width: 760px) { .aip { grid-template-columns: minmax(0,1fr); } }
@@ -1152,59 +1161,58 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
       </ul>
     </div>
 
-    <div class="part-head" style="margin-top:40px">
-      <div class="kicker">Appendix</div>
-      <h2 style="font-size:26px">Background for steps 1 and 2</h2>
-    </div>
-    <div class="steps">
-      <div class="step" id="data-a">
-        <div class="step-n">A</div>
-        <div class="step-body">
-          <h3>Who counts as "open source AI"?</h3>
-          <p class="sub">The <span class="gl" data-g="osi" tabindex="0">Open Source Initiative</span> (OSI) published its Open Source AI Definition 1.0 in October 2024. It is still the current version.</p>
-          <div class="duo">
-            <div class="card">
-              <div class="kicker">Four freedoms</div>
-              <div class="chips-static"><span>Use it</span><span>Study it</span><span>Change it</span><span>Share it</span></div>
-              <div class="kicker" style="margin-top:6px">To give them, makers must share</div>
-              <ul class="tight" style="font-size:14.5px">
-                <li><b>Data information:</b> enough detail about the training data that a skilled person could build a similar system. That means a full description of all data, and a list of public data with where to get it. Data that cannot be shared, like medical records, only has to be described.</li>
-                <li><b>Code:</b> the full code to process the data, train and run the model.</li>
-                <li><b>Weights:</b> the trained model.</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="kicker">OSI volunteers' review, 2024</div>
-              <p class="note">13 models that called themselves open, checked against draft versions of the definition.</p>
-              <div class="arg pass"><b>Passed</b><span>Pythia, OLMo, Amber, CrystalCoder, T5</span></div>
-              <div class="arg mid"><b>Would pass with licence changes</b><span>BLOOM, StarCoder2, Falcon</span></div>
-              <div class="arg fail"><b>Did not pass</b><span>Llama 2, Grok, Phi-2, Mixtral</span></div>
-              <p class="note">This is not a certificate. OSI reviews licences and legal documents, not models, so there is no official list beyond this test.</p>
+    <details class="appx" id="dataAppx">
+      <summary><div class="kicker">Appendix</div><h2>Background for steps 1 and 2</h2><span class="note">Click to open</span></summary>
+      <div class="steps">
+        <div class="step" id="data-a">
+          <div class="step-n">A</div>
+          <div class="step-body">
+            <h3>Who counts as "open source AI"?</h3>
+            <p class="sub">The <span class="gl" data-g="osi" tabindex="0">Open Source Initiative</span> (OSI) published its Open Source AI Definition 1.0 in October 2024. It is still the current version.</p>
+            <div class="duo">
+              <div class="card">
+                <div class="kicker">Four freedoms</div>
+                <div class="chips-static"><span>Use it</span><span>Study it</span><span>Change it</span><span>Share it</span></div>
+                <div class="kicker" style="margin-top:6px">To give them, makers must share</div>
+                <ul class="tight" style="font-size:14.5px">
+                  <li><b>Data information:</b> enough detail about the training data that a skilled person could build a similar system. That means a full description of all data, and a list of public data with where to get it. Data that cannot be shared, like medical records, only has to be described.</li>
+                  <li><b>Code:</b> the full code to process the data, train and run the model.</li>
+                  <li><b>Weights:</b> the trained model.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="kicker">OSI volunteers' review, 2024</div>
+                <p class="note">13 models that called themselves open, checked against draft versions of the definition.</p>
+                <div class="arg pass"><b>Passed</b><span>Pythia, OLMo, Amber, CrystalCoder, T5</span></div>
+                <div class="arg mid"><b>Would pass with licence changes</b><span>BLOOM, StarCoder2, Falcon</span></div>
+                <div class="arg fail"><b>Did not pass</b><span>Llama 2, Grok, Phi-2, Mixtral</span></div>
+                <p class="note">This is not a certificate. OSI reviews licences and legal documents, not models, so there is no official list beyond this test.</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="step" id="data-b">
-        <div class="step-n">B</div>
-        <div class="step-body">
-          <h3>Does data matter most? Two camps</h3>
-          <div class="duo">
-            <div class="card">
-              <div class="camp-h pro"><i>✓</i>Yes, data is the key</div>
-              <div class="arg"><b>No data, no real openness</b><span>Without the data you cannot fully study a model or train it again. In 2024 the Free Software Foundation said, in a statement it is still working on, that a machine learning app is not free unless its training data and the scripts that process it are free too. A June 2026 preprint by Masayuki Hatta (Surugadai University, Japan) goes further. Weights, code or data on their own do not let others rebuild a model. They do not even let others check that the weights came from the stated method.</span><small>FSF (2024) · Hatta (2026)</small></div>
-              <div class="arg"><b>Human data is running out</b><span>In 2024, Epoch AI estimated about 300 trillion <span class="gl" data-g="tokens" tabindex="0">tokens</span> of good public human text, and that models would use it all between 2026 and 2032, with 2028 as the middle guess. AI-made text is not a full substitute: models trained on their own output, in place of real data, lose rare cases over generations.</span><small>Epoch AI (2024) · Shumailov et al., Nature (2024) · Gerstgrasser et al. (2024)</small></div>
+        <div class="step" id="data-b">
+          <div class="step-n">B</div>
+          <div class="step-body">
+            <h3>Does data matter most? Two camps</h3>
+            <div class="duo">
+              <div class="card">
+                <div class="camp-h pro"><i>✓</i>Yes, data is the key</div>
+                <div class="arg"><b>No data, no real openness</b><span>Without the data you cannot fully study a model or train it again. In 2024 the Free Software Foundation said, in a statement it is still working on, that a machine learning app is not free unless its training data and the scripts that process it are free too. A June 2026 preprint by Masayuki Hatta (Surugadai University, Japan) goes further. Weights, code or data on their own do not let others rebuild a model. They do not even let others check that the weights came from the stated method.</span><small>FSF (2024) · Hatta (2026)</small></div>
+                <div class="arg"><b>Human data is running out</b><span>In 2024, Epoch AI estimated about 300 trillion <span class="gl" data-g="tokens" tabindex="0">tokens</span> of good public human text, and that models would use it all between 2026 and 2032, with 2028 as the middle guess. AI-made text is not a full substitute: models trained on their own output, in place of real data, lose rare cases over generations.</span><small>Epoch AI (2024) · Shumailov et al., Nature (2024) · Gerstgrasser et al. (2024)</small></div>
+              </div>
+              <div class="card">
+                <div class="camp-h con"><i>✗</i>No, owning the most data is not what decides</div>
+                <div class="arg con"><b>Sharing it may be illegal</b><span>Much training data is copyrighted or holds personal details, so publishing it can break the law. Courts are still deciding whether even training on it is legal, so labs share less to avoid lawsuits. OSI sits in the middle: it asks for a full description of the data, not the data itself. Demanding the data, it says, would shrink open-source AI to a tiny niche.</span><small>OSI FAQ · Baack et al. (2025)</small></div>
+                <div class="arg con"><b>Quality beats quantity</b><span>The real limit is good, carefully chosen data, not raw size. Epoch's forecast moved from 2024 to about 2028 because filtering and reusing data stretched the supply. In 2025 it said the data limit "seems surmountable", and that AI-made data has become more useful since reasoning models.</span><small>Epoch AI (2024, 2025)</small></div>
+              </div>
             </div>
-            <div class="card">
-              <div class="camp-h con"><i>✗</i>No, owning the most data is not what decides</div>
-              <div class="arg con"><b>Sharing it may be illegal</b><span>Much training data is copyrighted or holds personal details, so publishing it can break the law. Courts are still deciding whether even training on it is legal, so labs share less to avoid lawsuits. OSI sits in the middle: it asks for a full description of the data, not the data itself. Demanding the data, it says, would shrink open-source AI to a tiny niche.</span><small>OSI FAQ · Baack et al. (2025)</small></div>
-              <div class="arg con"><b>Quality beats quantity</b><span>The real limit is good, carefully chosen data, not raw size. Epoch's forecast moved from 2024 to about 2028 because filtering and reusing data stretched the supply. In 2025 it said the data limit "seems surmountable", and that AI-made data has become more useful since reasoning models.</span><small>Epoch AI (2024, 2025)</small></div>
-            </div>
+            <div class="verdict-line"><b>So:</b> the camps answer two different questions. Openness and law: can outsiders check and rebuild a model? Capability: does more data still make better models?</div>
           </div>
-          <div class="verdict-line"><b>So:</b> the camps answer two different questions. Openness and law: can outsiders check and rebuild a model? Capability: does more data still make better models?</div>
         </div>
       </div>
-    </div>
+    </details>
 
     <details class="src" style="margin-top:28px">
       <summary>Sources for Research 5</summary>
@@ -2211,7 +2219,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
     document.querySelectorAll(".sub").forEach(function (sb) { sb.hidden = sb.dataset.for !== h; });
     document.querySelectorAll(".sub a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + target); });
     hideTip(); drawer(false);
-    if (target) requestAnimationFrame(function () { $(target).scrollIntoView({ block: "start" }); });
+    if (target) { var dt = $(target).closest("details"); if (dt) dt.open = true; requestAnimationFrame(function () { $(target).scrollIntoView({ block: "start" }); }); }
     else window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
@@ -2357,6 +2365,10 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
       var li = mk("li"); li.appendChild(mk("b", null, grp[0] + ": "));
       grp[1].forEach(function (x, i) { if (i) li.appendChild(document.createTextNode(" · ")); var a = mk("a", null, x[1]); a.href = x[0]; li.appendChild(a); });
       ol.appendChild(li);
+    });
+
+    $("data").querySelectorAll('a[href="#data-a"], a[href="#data-b"]').forEach(function (a) {
+      a.addEventListener("click", function () { var t = $(a.getAttribute("href").slice(1)); $("dataAppx").open = true; if (location.hash === a.getAttribute("href")) t.scrollIntoView({ block: "start" }); });
     });
 
     bindGloss($("data"));
