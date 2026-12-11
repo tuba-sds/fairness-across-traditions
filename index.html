@@ -445,7 +445,7 @@ table.score button { background: none; border: 0; padding: 0; font-weight: 700; 
 .crit4 b { font-family: var(--display); }
 .concl { display: grid; gap: 4px; background: var(--c1); border-radius: 14px; padding: 14px 16px; font-size: 14.5px; }
 .concl b { font-family: var(--display); font-size: 1.05rem; }
-#roots-s1, #roots-s2, #roots-s3, #roots-s4, #data .step { scroll-margin-top: 80px; }
+#roots-s1, #roots-s2, #roots-s3, #roots-s4, #data .step, #reg .step { scroll-margin-top: 80px; }
 details.crit-d > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 details.crit-d > summary::-webkit-details-marker { display: none; }
 details.crit-d > summary h3 { display: inline; }
@@ -518,6 +518,27 @@ details.appx > summary h2 { font-size: 26px; }
 details.appx[open] > summary .note { display: none; }
 details.appx > .steps { margin-top: 22px; }
 
+/* Research 6: regulation */
+.scale-bar { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--good), var(--kesari), var(--bad)); margin-top: 4px; }
+.scale { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.appr { display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 14.5px; }
+.appr p { margin: 0; }
+.appr-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.appr-top small { color: var(--muted); font-size: 12.5px; }
+.appr b.t { font-family: var(--display); font-size: 1.05rem; }
+.lay.hi { border-color: var(--bad); } .lay.hi .tag { background: var(--c2); color: var(--bad); }
+.lay.base { border-color: var(--lilac); background: var(--soft); } .lay.base .tag { background: var(--lilac); color: var(--murasaki); }
+.lay .tag a { color: inherit; }
+.plan5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.plan5 > div { display: grid; gap: 4px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--good); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.plan5 > div.t { border-top-color: var(--bad); } .plan5 > div.i { border-top-color: var(--west); } .plan5 > div.f { border-top-color: var(--asia); }
+.plan5 small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.plan5 b { font-family: var(--display); font-size: 15px; line-height: 1.3; }
+.tl.tv { grid-template-columns: minmax(0,1fr); gap: 10px; padding-top: 0; padding-left: 22px; margin-top: 18px; }
+.tl.tv::before { left: 5px; right: auto; top: 4px; bottom: 4px; width: 2px; height: auto; }
+.tl.tv > div { grid-template-columns: 76px minmax(0,1fr); gap: 10px; font-size: 14px; }
+.tl.tv > div::before { top: 3px; left: -22px; }
+
 /* AI policy */
 .aip { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
 @media (max-width: 760px) { .aip { grid-template-columns: minmax(0,1fr); } }
@@ -550,6 +571,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
       <a class="nv" href="#vs" data-v="vs"><span class="nv-n">3</span>Same meaning?</a>
       <a class="nv" href="#roots" data-v="roots"><span class="nv-n">4</span>Why individual vs relational?</a>
       <a class="nv" href="#data" data-v="data"><span class="nv-n">5</span>Is data the key to open AI?</a>
+      <a class="nv" href="#reg" data-v="reg"><span class="nv-n">6</span>Should we regulate AI?</a>
     </nav>
     <div class="side-foot"><a href="#aipolicy">AI policy</a><a href="#sources">Sources</a><p>First draft · Oct 2026</p></div>
   </aside>
@@ -585,7 +607,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
   <div class="route">
     <div class="kicker">How to read this page</div>
     <h2>One question: can fairness be built into technology?</h2>
-    <p class="sub">Start with the class work, then follow the five research parts in order.</p>
+    <p class="sub">Start with the class work, then follow the six research parts in order.</p>
     <div class="kicker" style="margin-top:6px">Class work / readings</div>
     <div class="route-grid">
       <a class="route-card" href="#course"><span class="nv-n">C</span><b>The course</b><span>What does "fair technology" mean?</span></a>
@@ -599,6 +621,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
       <a class="route-card" href="#vs"><span class="nv-n">3</span><b>Same meaning?</b><span>Do East and West mean the same by the same words?</span></a>
       <a class="route-card" href="#roots"><span class="nv-n">4</span><b>Why individual vs relational?</b><span>Climate, land, history, or philosophy?</span></a>
       <a class="route-card" href="#data"><span class="nv-n">5</span><b>Is data the key to open AI?</b><span>Open source AI, training data, and who gets to build it</span></a>
+      <a class="route-card" href="#reg"><span class="nv-n">6</span><b>Should we regulate AI?</b><span>Open letters, international law, open models, and my plan for Japan</span></a>
     </div>
   </div>
   </section>
@@ -643,7 +666,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
   <!-- PART 2: Asian context -->
   <section class="part vp" id="asia" hidden>
     <div class="part-head">
-      <div class="kicker">Research 1 of 5 · My research</div>
+      <div class="kicker">Research 1 of 6 · My research</div>
       <h2>Fairness in Asian thought</h2>
       <p class="sub">Three steps for a newcomer. First the big idea that sets Asian ethics apart, then the five traditions behind it, then how each region compares with the West.</p>
     </div>
@@ -731,7 +754,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
   <!-- PART 3: AI safety by country -->
   <section class="part vp" id="gov" hidden>
     <div class="part-head">
-      <div class="kicker">Research 2 of 5 · Governance</div>
+      <div class="kicker">Research 2 of 6 · Governance</div>
       <h2>AI safety directions, East and West</h2>
       <p class="sub">Values become real when governments write rules. First see where nine countries sit, then check how each score was built.</p>
     </div>
@@ -879,7 +902,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
   <!-- PART 3: side by side -->
   <section class="part vp" id="vs" hidden>
     <div class="part-head">
-      <div class="kicker">Research 3 of 5 · The assignment</div>
+      <div class="kicker">Research 3 of 6 · The assignment</div>
       <h2>Values East and West: same meaning or not?</h2>
       <p class="sub">This pulls Research 1 and 2 together. First test single words, then compare the two views as a whole.</p>
     </div>
@@ -921,7 +944,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
   <!-- PART 5: roots -->
   <section class="part vp" id="roots" hidden>
     <div class="part-head">
-      <div class="kicker">Research 4 of 5 · Roots</div>
+      <div class="kicker">Research 4 of 6 · Roots</div>
       <h2>Why is the West called individualist, and the East relational?</h2>
       <p class="sub">Four steps: is the gap real, which explanations hold up, which philosophies shaped each side, and what the critics say.</p>
     </div>
@@ -1014,7 +1037,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
   <!-- Research 5: data and open AI -->
   <section class="part vp" id="data" hidden>
     <div class="part-head">
-      <div class="kicker">Research 5 of 5 · Class discussion and my research</div>
+      <div class="kicker">Research 5 of 6 · Class discussion and my research</div>
       <h2>Is data the key to open AI?</h2>
       <p class="sub">Seven steps, from simple to hard. It starts with what is inside a model and ends with who should build the future of AI.</p>
     </div>
@@ -1220,6 +1243,154 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
     </details>
   </section>
 
+  <!-- Research 6: should we regulate AI? -->
+  <section class="part vp" id="reg" hidden>
+    <div class="part-head">
+      <div class="kicker">Research 6 of 6 · Class discussion and my view</div>
+      <h2>Should we regulate AI?</h2>
+      <p class="sub">Six steps: my answer, what others proposed, what international law can do, open models, my plan, and what I would do as Prime Minister of Japan.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step" id="reg-s1">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <h3>Should we regulate AI at all?</h3>
+          <div class="duo">
+            <div class="card">
+              <div class="camp-h pro"><i>✓</i>Why regulate</div>
+              <div class="arg"><b>Some uses can do serious harm</b><span>Unfair hiring decisions, bad health advice, help with building weapons.</span></div>
+              <div class="arg"><b>Voluntary rules are not enough</b><span>The International AI Safety Report 2026 found that managing AI risk is still "largely voluntary". Few countries have made it law.</span></div>
+            </div>
+            <div class="card">
+              <div class="camp-h con"><i>✗</i>Why be careful</div>
+              <div class="arg con"><b>Rules can slow new ideas</b><span>G7 digital ministers now ask for a "pro-innovation approach". The EU moved its high-risk rules back to December 2027 and August 2028.</span></div>
+              <div class="arg con"><b>Rules can protect big firms</b><span>Big companies can pay for lawyers and tests. Small builders may struggle.</span></div>
+            </div>
+          </div>
+          <div class="verdict-line"><b>My answer: yes, based on risk.</b> Strict, binding rules where harm can be serious. Light rules for everyday uses.</div>
+        </div>
+      </div>
+
+      <div class="step" id="reg-s2">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <h3>What have people proposed?</h3>
+          <div class="tabs" id="apprTabs" aria-label="Approaches"></div>
+          <div class="scale-bar" aria-hidden="true"></div>
+          <div class="scale"><span>Keep building, adapt laws</span><span>Stop until safe</span></div>
+          <div class="appr" id="apprCard" aria-live="polite"></div>
+          <div class="verdict-line"><b>So:</b> all four agree the risks are real. They disagree on how hard to act. None of them is a law.</div>
+        </div>
+      </div>
+
+      <div class="step" id="reg-s3">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <h3>What can international law do?</h3>
+          <div class="law4">
+            <div class="w"><small>Binding treaty</small><b>Council of Europe AI Convention (2024)</b><span>The first international treaty on AI. Signed by Japan, the US, the UK, the EU and others. Not in force yet: it needs 5 <span class="gl" data-g="ratify" tabindex="0">ratifications</span> and has 2. It binds governments; for companies, each country picks its own measures.</span></div>
+            <div class="w"><small>United Nations</small><b>A science panel and a dialogue</b><span>A panel of 40 experts, named in 2026, reports on AI each year, and all countries meet to talk (first in Geneva, July 2026). It shares facts. It does not make rules.</span></div>
+            <div class="a"><small>Summits and existing law</small><b>Only declarations so far</b><span>From Bletchley (2023) to New Delhi (2026), AI summits ended in non-binding declarations. Human rights law already applies to AI (UN, 2024). Talks on autonomous weapons still have no treaty (November 2026).</span></div>
+          </div>
+          <div class="verdict-line"><b>So:</b> international law on AI is still mostly <span class="gl" data-g="soft" tabindex="0">soft law</span>. The one treaty is not in force yet, and at the New Delhi summit (2026) the US said it rejects global governance of AI.</div>
+        </div>
+      </div>
+
+      <div class="step" id="reg-s4">
+        <div class="step-n">4</div>
+        <div class="step-body">
+          <h3>Should open models follow the same rules?</h3>
+          <ul class="tight">
+            <li>The EU gives open-source models lighter duties, except the most powerful ones. The US (2025), China (2025) and Japan (2026) have plans that support <span class="gl" data-g="openw" tabindex="0">open-weight</span> models.</li>
+            <li>But open weights "cannot be recalled once released", and their safeguards are easier to remove (International AI Safety Report 2026).</li>
+          </ul>
+          <div class="verdict-line"><b>My view: open data, checked models.</b> Data and code should be open, so anyone can check what a model learned (<a href="#data">Research 5</a>). But a powerful model can do harm open or closed, and open weights cannot be taken back. So it should pass the same safety tests before release.</div>
+        </div>
+      </div>
+
+      <div class="step" id="reg-s5">
+        <div class="step-n">5</div>
+        <div class="step-body">
+          <h3>What would a good approach look like?</h3>
+          <div class="stack">
+            <div class="lay hi"><div><b>Most powerful models</b><small>Open or closed</small></div><span class="tag">Safety tests before release, checked by an international body</span></div>
+            <div class="lay comp"><div><b>High-risk uses</b><small>Hiring, health, weapons</small></div><span class="tag">Strict, binding rules</span></div>
+            <div class="lay shared"><div><b>Everyday uses</b><small>Chat, translation, writing help</small></div><span class="tag">Light rules, mostly existing law</span></div>
+            <div class="lay base"><div><b>Data underneath</b><small>All models</small></div><span class="tag">Open data, and a duty to say what was used</span></div>
+          </div>
+          <div class="card">
+            <div class="kicker">An international body, like the <span class="gl" data-g="iaea" tabindex="0">IAEA</span> for nuclear power</div>
+            <ul class="tight">
+              <li>It inspects the labs that train the most powerful models.</li>
+              <li>One way to do this is to track <span class="gl" data-g="compute" tabindex="0">compute</span>. Training such models needs huge numbers of chips and a lot of power, which are easy to count and hard to hide (Sastry et al. 2024).</li>
+            </ul>
+          </div>
+          <div class="verdict-line"><b>A limit:</b> AI is not like uranium. Code can be copied and hidden, and the IAEA itself cannot force countries. In 2024 a UN expert body did not recommend an AI agency yet, but said one may be needed if AI cannot be controlled or shows signs of superintelligence.</div>
+          <div class="verdict-line"><b>My answer:</b> I still want this body, built before AI reaches that point. It also means superintelligence is not built by a few firms with no outside checks (<a href="#data-s7">Research 5</a>).</div>
+        </div>
+      </div>
+
+      <div class="step" id="reg-s6">
+        <div class="step-n">6</div>
+        <div class="step-body">
+          <h3>If I were Prime Minister of Japan</h3>
+          <div class="kicker">Where Japan is now</div>
+          <ul class="tight">
+            <li>The AI Promotion Act (2025) has no penalties. Companies are only asked to cooperate.</li>
+            <li>The Japan AI Safety Institute (J-AISI) had 31 staff in late 2025 and has no legal power to test models.</li>
+            <li>The training-data code (August 2026) is not binding.</li>
+          </ul>
+          <div class="kicker" style="margin-top:6px">My plan</div>
+          <div class="plan5">
+            <div><small>Keep</small><b>Soft rules for everyday AI</b><span>The AI Promotion Act stays. Japan can keep its goal of being "the most AI-friendly country in the world".</span></div>
+            <div class="t"><small>Add teeth</small><b>Safety tests by law for the most powerful models</b><span>Open or closed, they are tested by J-AISI before release. The law gives J-AISI the power to run these tests.</span></div>
+            <div class="t"><small>Add teeth</small><b>A duty to disclose training data</b><span>The code becomes a duty: firms must publish a summary of their training data, as the EU requires.</span></div>
+            <div class="i"><small>Lead abroad</small><b>Push for an international body</b><span>Japan started the G7 Hiroshima AI Process, which 69 countries and the EU now back. I would use it to push for a body that checks frontier AI.</span></div>
+            <div class="f"><small>Invest</small><b>Fund open Japanese models</b><span>LLM-jp-4 (2026) is open. The big new government model has no promise of open weights. Public money should build open models.</span></div>
+          </div>
+          <div class="verdict-line"><b>Why this fits Japan:</b> Japan started the Hiroshima AI Process, and its own 2026 AI plan says it will review laws, including the AI Promotion Act. My plan keeps Japan AI-friendly and adds two binding rules: safety tests for the most powerful models, and training-data disclosure.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concl" style="margin-top:32px"><b>My bottom line</b><span>Yes, regulate AI, based on risk: light rules for everyday uses, strict rules where harm can be serious, and an international body for the most powerful models. Open data, checked models. As Prime Minister of Japan, I would keep soft law and add two binding rules: safety tests for the most powerful models, and training-data disclosure.</span></div>
+    <div class="card" style="margin-top:16px">
+      <div class="kicker">Through my fairness definition</div>
+      <ul class="tight">
+        <li><b>Wide moral circle:</b> the risks of frontier AI cross borders, so one country's rules are not enough.</li>
+        <li><b>Self-test:</b> the checks I want for closed models should apply to the open models I like as well.</li>
+      </ul>
+    </div>
+
+    <details class="appx" id="regAppx">
+      <summary><div class="kicker">Appendix</div><h2>Timeline, 2023 to 2026</h2><span class="note">Click to open</span></summary>
+      <div class="tl tv" aria-label="Timeline of AI governance events">
+        <div><b>Mar 2023</b><span>Future of Life Institute letter asks for a 6-month pause</span></div>
+        <div><b>May 2023</b><span>Center for AI Safety statement on extinction risk; OpenAI suggests an IAEA for superintelligence</span></div>
+        <div><b>Jul 2023</b><span>Bill Gates: the risks are real but manageable</span></div>
+        <div><b>Oct 2023</b><span>G7 Hiroshima code of conduct, led by Japan</span></div>
+        <div><b>Nov 2023</b><span>Bletchley summit: 28 countries and the EU, including the US and China, warn of serious harm</span></div>
+        <div><b>Sep 2024</b><span>Council of Europe AI treaty opens for signature; UN expert body reports</span></div>
+        <div><b>Feb 2025</b><span>Paris summit: the US and the UK do not sign the declaration</span></div>
+        <div><b>May 2025</b><span>Japan passes the AI Promotion Act</span></div>
+        <div><b>Aug 2025</b><span>UN creates the AI science panel and global dialogue</span></div>
+        <div><b>Oct 2025</b><span>Statement calls for a ban on superintelligence until scientists broadly agree it is safe and the public supports it</span></div>
+        <div><b>Feb 2026</b><span>New Delhi summit; International AI Safety Report 2026</span></div>
+        <div><b>Jun 2026</b><span>EU delays its high-risk rules; G7 summit in Évian</span></div>
+        <div><b>Jul 2026</b><span>First UN Global Dialogue in Geneva; China founds the World AI Cooperation Organization with 29 countries</span></div>
+        <div><b>Aug 2026</b><span>Japan's non-binding training-data code; new Gates essay backs national rules and a global body</span></div>
+        <div><b>Oct 2026</b><span>G7 ministers float a high-level group on frontier AI</span></div>
+        <div><b>Nov 2026</b><span>Paris Call backs independent testing; autonomous weapons talks agree no treaty mandate</span></div>
+      </div>
+    </details>
+
+    <details class="src" style="margin-top:28px">
+      <summary>Sources for Research 6</summary>
+      <ol id="regSrc"></ol>
+    </details>
+  </section>
+
   <!-- PART 4: game -->
   <section class="part vp" id="game" hidden>
     <div class="part-head">
@@ -1301,6 +1472,7 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
           <li><b>Audit and roots:</b> check every source; research why the West is called individualist and the East relational, starting from my own theories.</li>
           <li><b>Structure:</b> navigation, collapsible parts, kanji hovers.</li>
           <li><b>Research 5:</b> turn my class notes on open-source AI and training data into a page, simple to complex; check every claim against official sources and add the latest laws and court cases; three AI models critique the text before I see it.</li>
+          <li><b>Research 6:</b> ask me multiple-choice questions to get my own stance on AI regulation, then build a page from my answers and the class topics; check every claim against official sources; three AI models critique the text before I see it.</li>
         </ol>
       </div>
       <div class="aip-card">
@@ -2193,10 +2365,10 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
   })();
 
   /* ---------- navigation: one part per view ---------- */
-  var VIEWS = ["home", "course", "reading", "game", "asia", "gov", "vs", "roots", "data", "aipolicy", "sources"];
-  var ORDER = ["home", "course", "reading", "game", "asia", "gov", "vs", "roots", "data"];
-  var TITLE = { home: "Start here", course: "Class 1 · The course", reading: "Reading · Who holds the keys", game: "Fairness Compass", asia: "1 · Fairness in Asian thought", gov: "2 · AI safety, East & West", vs: "3 · Same meaning?", roots: "4 · Why individual vs relational?", data: "5 · Is data the key to open AI?" };
-  var SUB = { "course-lenses": "course", "course-why": "course", "course-system": "course", "asia-s1": "asia", "asia-s2": "asia", "asia-s3": "asia", "gov-map": "gov", "gov-check": "gov", "keys": "reading", "roots-s1": "roots", "roots-s2": "roots", "roots-s3": "roots", "roots-s4": "roots", "data-s1": "data", "data-s2": "data", "data-s3": "data", "data-s4": "data", "data-s5": "data", "data-s6": "data", "data-s7": "data", "data-a": "data", "data-b": "data" };
+  var VIEWS = ["home", "course", "reading", "game", "asia", "gov", "vs", "roots", "data", "reg", "aipolicy", "sources"];
+  var ORDER = ["home", "course", "reading", "game", "asia", "gov", "vs", "roots", "data", "reg"];
+  var TITLE = { home: "Start here", course: "Class 1 · The course", reading: "Reading · Who holds the keys", game: "Fairness Compass", asia: "1 · Fairness in Asian thought", gov: "2 · AI safety, East & West", vs: "3 · Same meaning?", roots: "4 · Why individual vs relational?", data: "5 · Is data the key to open AI?", reg: "6 · Should we regulate AI?" };
+  var SUB = { "course-lenses": "course", "course-why": "course", "course-system": "course", "asia-s1": "asia", "asia-s2": "asia", "asia-s3": "asia", "gov-map": "gov", "gov-check": "gov", "keys": "reading", "roots-s1": "roots", "roots-s2": "roots", "roots-s3": "roots", "roots-s4": "roots", "data-s1": "data", "data-s2": "data", "data-s3": "data", "data-s4": "data", "data-s5": "data", "data-s6": "data", "data-s7": "data", "data-a": "data", "data-b": "data", "reg-s1": "reg", "reg-s2": "reg", "reg-s3": "reg", "reg-s4": "reg", "reg-s5": "reg", "reg-s6": "reg" };
   ORDER.forEach(function (v, i) {
     var pg = document.createElement("nav"); pg.className = "pager"; pg.setAttribute("aria-label", "Previous and next");
     function link(to, cls, label) { var a = document.createElement("a"); a.href = "#" + to; a.className = cls; var sm = document.createElement("small"); sm.textContent = label; var b = document.createElement("b"); b.textContent = TITLE[to]; a.append(sm, b); pg.appendChild(a); }
@@ -2372,6 +2544,113 @@ footer { padding-block: 32px 64px; border-top: 1px solid var(--line); }
     });
 
     bindGloss($("data"));
+  })();
+
+  /* ---------- Research 6: should we regulate AI? ---------- */
+  (function () {
+    function mk(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+    var GLOSS = {
+      ratify: ["Ratify", "When a country makes a treaty it signed legally binding on itself."],
+      soft: ["Soft law", "Codes, principles and declarations. They guide, but no court can enforce them."],
+      openw: ["Open weights", "The trained model is shared, usually without its training data."],
+      frontier: ["Frontier model", "One of the most capable AI models at a given time."],
+      iaea: ["IAEA", "International Atomic Energy Agency. It inspects nuclear sites to check they are used safely and peacefully."],
+      compute: ["Compute", "The chips, data centres and power used to train and run models."]
+    };
+    $("reg").querySelectorAll(".gl[data-g]").forEach(function (n) { var g = GLOSS[n.dataset.g]; if (g) bindTip(n, function () { return g; }); });
+
+    /* step 2: approaches */
+    var APPR = [
+      { n: "Bill Gates", w: "Bill Gates · Gates Notes, July 2023", t: "The risks are real but manageable", k: "Adapt existing laws",
+        c: "We have handled new technology before. Update the laws we already have, use AI to fight harms like deepfakes and cyberattacks, and consider a global body like the IAEA. He opposes a pause, because bad actors would not stop.",
+        h: "In August 2026 he wrote again, backing national rules plus a global body." },
+      { n: "G7 Hiroshima", w: "G7 Hiroshima AI Process · started by Japan, October 2023", t: "A shared code of conduct", k: "Voluntary code",
+        c: "11 voluntary actions for companies building advanced AI, like testing for risks and reporting incidents. Since 2025, firms such as OpenAI, Google and NTT report on them through the OECD.",
+        h: "69 countries and the EU back it. Critics say the reports are hard to check (Brookings). Later G7 statements stay pro-innovation and set no binding rules." },
+      { n: "Pause letter", w: "Future of Life Institute open letter · March 2023", t: "Pause giant AI experiments", k: "Pause",
+        c: "All labs should pause training systems more powerful than GPT-4 for at least 6 months. If they do not, governments should step in. It also asked for AI regulators, audits and liability.",
+        h: "Over 31,000 people signed. No pause happened. FLI says labs sped up instead." },
+      { n: "Risk statements", w: "Center for AI Safety, May 2023 · Future of Life Institute, October 2025", t: "Treat AI risk as a global priority", k: "Global priority, then a ban",
+        c: "2023: reducing the risk of extinction from AI should be a global priority, like pandemics and nuclear war. 2025: ban building superintelligence until scientists broadly agree it is safe and controllable, and the public supports it.",
+        h: "Signers include Geoffrey Hinton and Yoshua Bengio; Gates signed the 2023 statement. Critics ask how anyone can prove it is safe without building it." }
+    ];
+    function setAppr(i) {
+      var a = APPR[i], card = $("apprCard");
+      $("apprTabs").querySelectorAll("button").forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+      card.textContent = "";
+      var top = mk("div", "appr-top"); top.append(mk("small", null, a.w), mk("span", "pill2", a.k));
+      var h = mk("p"); h.append(mk("b", null, "What happened: "), document.createTextNode(a.h));
+      card.append(top, mk("b", "t", a.t), mk("p", null, a.c), h);
+    }
+    APPR.forEach(function (a, i) { var b = mk("button", "chip", a.n); b.type = "button"; b.onclick = function () { setAppr(i); }; $("apprTabs").appendChild(b); });
+    setAppr(0);
+
+    /* sources */
+    var SRC = [
+      ["Approaches", [
+        ["https://www.gatesnotes.com/the-risks-of-ai-are-real-but-manageable", "Bill Gates: The risks of AI are real but manageable (Jul 2023)"],
+        ["https://www.cnbc.com/2023/07/12/bill-gates-explains-why-we-shouldnt-be-afraid-of-ai.html", "CNBC on the Gates essay (Jul 2023)"],
+        ["https://www.washingtonexaminer.com/policy/technology/4700895/bill-gates-ai-transition-essay/", "Washington Examiner on Gates's 2026 essay"],
+        ["https://futureoflife.org/open-letter/pause-giant-ai-experiments/", "Future of Life Institute: Pause Giant AI Experiments (Mar 2023)"],
+        ["https://futureoflife.org/ai/the-pause-letter-one-year-later/", "Future of Life Institute: the pause letter one year later"],
+        ["https://safe.ai/work/statement-on-ai-risk", "Center for AI Safety: Statement on AI Risk (May 2023)"],
+        ["https://superintelligence-statement.org/", "Statement on Superintelligence (Oct 2025)"],
+        ["https://thezvi.substack.com/p/new-statement-calls-for-not-building", "Critiques of the superintelligence statement (round-up)"],
+        ["https://www.soumu.go.jp/hiroshimaaiprocess/pdf/document05_en.pdf", "G7 Hiroshima Process: Code of Conduct (Oct 2023)"],
+        ["https://oecd.ai/en/wonk/initial-submissions-g7-hiroshima-ai-process-reporting-framework", "OECD: first reports under the Hiroshima framework (2025)"],
+        ["https://www.soumu.go.jp/hiroshimaaiprocess/en/supporters.html", "Hiroshima AI Process Friends Group members"],
+        ["https://www.brookings.edu/articles/haip-reporting-framework-ai-governance/", "Brookings: limits of the Hiroshima reporting framework"],
+        ["https://www.soumu.go.jp/hiroshimaaiprocess/pdf/document12_en.pdf", "G7 digital ministers' declaration (May 2026)"],
+        ["https://www.elysee.fr/en/G7evian/2026/06/17/leaders-call-on-a-safer-digital-space-for-minors", "G7 Évian: safer digital space for minors (Jun 2026)"],
+        ["https://www.soumu.go.jp/main_content/001097704.pdf", "G7 ministers' chair's statement on frontier AI (Oct 2026)"]
+      ]],
+      ["International law and bodies", [
+        ["https://data.consilium.europa.eu/doc/document/ST-11625-2024-ADD-1/en/pdf", "Council of Europe Framework Convention on AI (CETS 225), text"],
+        ["https://treatydatabase.overheid.nl/en/Treaty/Details/013947_p", "CETS 225: signatures and ratifications"],
+        ["https://opiniojuris.org/2024/11/05/understanding-the-scope-of-the-council-of-europe-framework-convention-on-ai/", "Opinio Juris: the scope of the Convention"],
+        ["https://www.un.org/pga/wp-content/uploads/sites/110/2025/12/A_RES_79_325-EN.pdf", "UN resolution 79/325: science panel and global dialogue (Aug 2025)"],
+        ["https://www.un.org/pga/wp-content/uploads/sites/110/2026/09/AI-Dialogue-CoChairs-Summary.pdf", "UN Global Dialogue on AI Governance, Geneva: summary (Jul 2026)"],
+        ["https://www.un.org/sites/un2.un.org/files/governing_ai_for_humanity_final_report_en.pdf", "UN Advisory Body: Governing AI for Humanity (Sep 2024)"],
+        ["https://digitallibrary.un.org/record/4043244", "UN resolution 78/265: human rights across the AI life cycle (2024)"],
+        ["https://www.icrc.org/en/statement/icrc-renews-urgent-call-legally-binding-rules-autonomous-weapons", "ICRC on autonomous weapons talks (Nov 2026)"],
+        ["https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023", "Bletchley Declaration (Nov 2023)"],
+        ["https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet", "Paris AI Action Summit statement (Feb 2025)"],
+        ["https://www.brookings.edu/articles/takeaways-from-the-india-ai-impact-summit", "Brookings: takeaways from the India AI Impact Summit (Feb 2026)"],
+        ["https://www.elysee.fr/en/emmanuel-macron/2026/11/09/paris-call-for-ai-safety-and-security", "Paris Call for AI Safety and Security (Nov 2026)"],
+        ["https://english.www.gov.cn/news/202607/18/content_WS6a5c27e1c6d00ca5f9a0c4d8.html", "China: World AI Cooperation Organization founded (Jul 2026)"]
+      ]],
+      ["An IAEA for AI", [
+        ["https://openai.com/index/governance-of-superintelligence/", "OpenAI: Governance of superintelligence (May 2023)"],
+        ["https://www.un.org/sg/en/content/sg/press-events/2023-06-12/secretary-generals-press-briefing-policy-brief-information-integrity-digital-platforms", "UN Secretary-General on an IAEA-style agency (Jun 2023)"],
+        ["https://www.chathamhouse.org/2023/06/nuclear-governance-model-wont-work-ai", "Chatham House: the nuclear model won't work for AI (2023)"],
+        ["https://www.lawfaremedia.org/article/do-we-want-an--iaea-for-ai", "Lawfare: Do we want an IAEA for AI? (2024)"],
+        ["https://arxiv.org/abs/2402.08797", "Sastry, Heim et al. (2024): Computing power and the governance of AI"],
+        ["https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026", "International AI Safety Report 2026"]
+      ]],
+      ["Open models in law", [
+        ["https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "EU AI Act (Arts. 2, 51, 53)"],
+        ["https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/", "EU Council: Digital Omnibus delays high-risk rules (Jun 2026)"],
+        ["https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf", "US: America's AI Action Plan (Jul 2025)"],
+        ["https://www.cac.gov.cn/2025-08/27/c_1758018277755538.htm", "China: AI+ action plan on open source (Aug 2025, Chinese)"]
+      ]],
+      ["Japan", [
+        ["https://www.japaneselawtranslation.go.jp/en/laws/view/5066/en", "AI Promotion Act (official English translation)"],
+        ["https://www8.cao.go.jp/cstp/ai/ai_plan/aiplan_eng_20260714.pdf", "AI Basic Plan, second edition (Jul 2026)"],
+        ["https://aisi.go.jp/assets/pdf/20260708_AISI_en.pdf", "Japan AI Safety Institute overview (2026)"],
+        ["https://www8.cao.go.jp/cstp/ai/aisi/3kai/renrakukaigi_manager/shiryo1_1.pdf", "Cabinet Office: AISI staff and budget (Dec 2025, Japanese)"],
+        ["https://www8.cao.go.jp/cstp/ai/yosan_8nendo.pdf", "Cabinet Office: FY2026 AI budget (Japanese)"],
+        ["https://www.cas.go.jp/jp/seisakukaigi/titeki2/ai_kentoukai/kaisai/pdf/ai_principle_code_en.pdf", "Principle Code on generative AI and IP (Aug 2026)"],
+        ["https://www.nii.ac.jp/en/news/release/2026/0403.html", "NII: LLM-jp-4 released (Apr 2026)"],
+        ["https://www.softbank.jp/en/sbnews/entry/20260727_01", "SoftBank: government foundation model project (Jul 2026)"]
+      ]]
+    ];
+    var ol = $("regSrc");
+    SRC.forEach(function (grp) {
+      var li = mk("li"); li.appendChild(mk("b", null, grp[0] + ": "));
+      grp[1].forEach(function (x, i) { if (i) li.appendChild(document.createTextNode(" · ")); var a = mk("a", null, x[1]); a.href = x[0]; li.appendChild(a); });
+      ol.appendChild(li);
+    });
   })();
 
   /* ---------- class board ---------- */
